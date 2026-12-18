@@ -6,9 +6,9 @@
 
 ## 你好，我是 sang 👋
 
-**我做能落地的多 Agent 产品：把 RAG、工具调用、评测、Prompt 四件套逐项做成可点开验证的工程证据——旗舰项目 CommercePilot 是面向单商家真实运营的电商 Agent 产品，已做到 PostgreSQL 企业级架构、1,775 项测试全绿、数据不足时拒绝下结论。**
+**我做能落地的多 Agent 产品：把 RAG、工具调用、评测、Prompt 四件套逐项做成可点开验证的工程证据——旗舰项目 CommercePilot 是面向单商家真实运营的电商 Agent 产品，已做到 PostgreSQL 企业级架构、1,775 项测试全绿、数据不足时降级给带置信度的结论并明示缺口。**
 
-*I build production-grade multi-agent products and ship each capability — RAG, tool calling, evaluation, prompt engineering — as verifiable evidence. My flagship, CommercePilot, is a real e-commerce agent product for single-merchant operations, running on PostgreSQL with 1,775 passing tests; it refuses to conclude when evidence is insufficient.*
+*I build production-grade multi-agent products and ship each capability — RAG, tool calling, evaluation, prompt engineering — as verifiable evidence. My flagship, CommercePilot, is a real e-commerce agent product for single-merchant operations, running on PostgreSQL with 1,775 passing tests; it degrades to confidence-graded conclusions with named gaps when evidence runs short.*
 
 🛠️ **在做**：CommercePilot（电商多 Agent 运营产品）· EarningRouter（全网比价）· Zhiji（个人 AI 沟通教练）
 💬 **联系方式**：[GitHub](https://github.com/xiyangsuna)（Issue / 私信均可）
@@ -47,7 +47,7 @@
 
 #### English summary
 
-CommercePilot is a multi-agent analysis product for a single merchant running their own store: 10 agents working five daily loops — product selection, listing materials, customer support, hotspot daily, and business review — behind a Codex-style workbench where every answer shows its real chain (plan rationale → tool evidence → reflection → re-query → Critic challenge → cited conclusion; 100% citation coverage, 100% no-evidence interception). It runs on PostgreSQL 16 + pgvector with a real-API data plane, passes 1,775 backend tests (full suite on real PostgreSQL; see repo Actions for CI) at 82.96% coverage, integrates Freefall-style two-tier planner/decider models, dry-run write previews, and MCP tool exposure, and refuses to conclude when evidence is insufficient.
+CommercePilot is a multi-agent analysis product for a single merchant running their own store: 10 agents working five daily loops — product selection, listing materials, customer support, hotspot daily, and business review — behind a Codex-style workbench where every answer shows its real chain (plan rationale → tool evidence → reflection → re-query → Critic challenge → cited conclusion; 100% citation coverage, 100% no-evidence interception). It runs on PostgreSQL 16 + pgvector with a real-API data plane, passes 1,775 backend tests (full suite on real PostgreSQL; see repo Actions for CI) at 82.96% coverage, integrates Freefall-style two-tier planner/decider models, dry-run write previews, and MCP tool exposure, and degrades to confidence-graded conclusions with named gaps instead of dead-ending when evidence runs short.
 
 ## 能力证据（每项可点进仓库核对）
 
