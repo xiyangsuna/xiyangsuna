@@ -26,28 +26,28 @@
 ### 🚀 CommercePilot — 多智能体电商运营分析产品（单商家真实闭环）
 
 [![CI](https://github.com/xiyangsuna/commercepilot/actions/workflows/ci.yml/badge.svg)](https://github.com/xiyangsuna/commercepilot/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-82.96%25-brightgreen)](https://github.com/xiyangsuna/commercepilot/actions/runs/49695041683)
-[![Tests](https://img.shields.io/badge/tests-1%2C399%20passed-blue)](https://github.com/xiyangsuna/commercepilot/actions/runs/49695040184)
+[![Coverage](https://img.shields.io/badge/coverage-82.72%25-brightgreen)](https://github.com/xiyangsuna/commercepilot/actions/runs/50716016207)
+[![Tests](https://img.shields.io/badge/tests-1%2C803%20passed-blue)](https://github.com/xiyangsuna/commercepilot/actions/runs/50716048919)
 
 **在线展示**：[运营端](https://xiyangsuna.github.io/commercepilot/) · [管理后台](https://xiyangsuna.github.io/commercepilot/admin.html) · **仓库**：https://github.com/xiyangsuna/commercepilot
 
 ![CommercePilot Codex 式工作台：真实回答链路](https://raw.githubusercontent.com/xiyangsuna/commercepilot/main/docs/screenshots/v19-declutter-workbench/03-thread-chain.png)
 
-给单商家自用开店的多 Agent 分析产品：10 个 Agent 围绕选品决策、上架物料、客服处理、热点日报、经营复盘五件日常闭环工作。主界面是 **Codex 式工作台**（线程边栏+对话流），Agent 回答全程真实可见——计划理由→工具证据→反思→补查→Critic 质疑→带引用的结论；每条断言必须引用证据，**数据不足时系统拒绝出结论并列明缺失项**，不以模拟数据凑数。
+给单商家自用开店的多 Agent 分析产品：10 个 Agent 围绕选品决策、上架物料、客服处理、热点日报、经营复盘五件日常闭环工作。主界面是 **Codex 式工作台**（线程边栏+对话流），Agent 回答全程真实可见——计划理由→工具证据→反思→补查→Critic 质疑→带引用的结论；每条断言必须引用证据，**证据不足时先自动排查修复，穷尽手段后给带置信度的降级结论并列明缺口**，不以模拟数据凑数、不编造方向。
 
-- **运行时**：LangGraph 编排骨架（审批 interrupt / checkpoint 续跑）+ 自主循环 Agent 核心推理（规划→取证→反思→补查→结论，四道缰绳：步数预算、成本上限、证据增量、Critic 终审）；统一 Task/Run 协议（事件按 seq 重放、Outbox 幂等派发、租约 fencing、审批绑定版本哈希）
+- **运行时**：模型驱动循环为核心推理引擎——意图识别→问题拆解为可见待办→模型流式思考并自选工具与参数→结果回喂反思补查→流式结论（每步可见，工具决策全留痕）；LangGraph 编排骨架（审批 interrupt / checkpoint 续跑）+ 四道缰绳（步数预算、成本上限、证据增量、Critic 风险标注）；统一 Task/Run 协议（事件按 seq 重放、Outbox 幂等派发、租约 fencing、审批绑定版本哈希）；模型可选择（全局+四角色路由持久化，Qoder 官方 SDK 真流式接入，其他平台填 key 即通）
 - **真实回答链路**：证据引用覆盖率 100%、无证据结论拦截率 100%、运行中 steer 插话实测 206ms 生效；任务受理 p95 0.50s、工具事件可见 p95 0.14s、未批准写动作执行 0、多专家协作 99/99（288 次委派=288 个真实子运行）
 - **企业级数据面**：PostgreSQL 16 + pgvector、连接池、真实 API 数据面（12 源真请求验证）+ Crawl4AI 公开页抽取层（证据带来源/时间/哈希）；核心读端点 P95 ≤ 78ms（选品首屏 145ms，预算 1s）；试用数据迁移 122 表 / 3,219 行逐表全一致
 - **Freefall 集成**：借开源 Skydive 平替 Freefall（MIT）的两级模型分工（规划模型+快速决策模型）、dry-run 全写动作预览、浏览器帧证据循环、MCP 对外暴露（写调用落审批）
 - **评测体系**：四类黄金集 79/79、LLM Judge 一致率 1.0（κ 1.0）、Critic 拦截率 100%、RAG Recall@5 1.0、LoRA 微调 v2 准确率 0.9429（规则基线 0.600）
-- **工程证据**：1,775 项后端测试全绿（真实 PG 全量，CI 见仓库 Actions）、覆盖率 82.96%（10 核心模块全过 70% 门禁）、OpenSpec 规格先行、Langfuse 全链路观测、27 家模型预设（LiteLLM 网关）
+- **工程证据**：1,803 项后端测试全绿（真实 PG 全量，CI 见仓库 Actions）、覆盖率 82.72%（10 核心模块全过 70% 门禁）、OpenSpec 规格先行、Langfuse 全链路观测、27 家模型预设（LiteLLM 网关）
 - **诚实标注**：三家联盟 API 等外部能力标 `needs_key`（接入点已落地、填 key 即通），不冒充已具备
 
 面试讲述稿：[docs/interview-talking-points.md](https://github.com/xiyangsuna/commercepilot/blob/main/docs/interview-talking-points.md) · 开发难点全记录：[docs/dev-challenges-and-solutions.md](https://github.com/xiyangsuna/commercepilot/blob/main/docs/dev-challenges-and-solutions.md) · 能力矩阵：[docs/capability-matrix.md](https://github.com/xiyangsuna/commercepilot/blob/main/docs/capability-matrix.md)
 
 #### English summary
 
-CommercePilot is a multi-agent analysis product for a single merchant running their own store: 10 agents working five daily loops — product selection, listing materials, customer support, hotspot daily, and business review — behind a Codex-style workbench where every answer shows its real chain (plan rationale → tool evidence → reflection → re-query → Critic challenge → cited conclusion; 100% citation coverage, 100% no-evidence interception). It runs on PostgreSQL 16 + pgvector with a real-API data plane, passes 1,775 backend tests (full suite on real PostgreSQL; see repo Actions for CI) at 82.96% coverage, integrates Freefall-style two-tier planner/decider models, dry-run write previews, and MCP tool exposure, and degrades to confidence-graded conclusions with named gaps instead of dead-ending when evidence runs short.
+CommercePilot is a multi-agent analysis product for a single merchant running their own store: 10 agents working five daily loops — product selection, listing materials, customer support, hotspot daily, and business review — behind a Codex-style workbench where every answer shows its real chain (plan rationale → tool evidence → reflection → re-query → Critic challenge → cited conclusion; 100% citation coverage, 100% no-evidence interception). It runs on PostgreSQL 16 + pgvector with a real-API data plane, passes 1,803 backend tests (full suite on real PostgreSQL; see repo Actions for CI) at 82.72% coverage, integrates Freefall-style two-tier planner/decider models, dry-run write previews, and MCP tool exposure, and degrades to confidence-graded conclusions with named gaps instead of dead-ending when evidence runs short.
 
 ## 能力证据（每项可点进仓库核对）
 
@@ -62,7 +62,7 @@ CommercePilot is a multi-agent analysis product for a single merchant running th
 | Prompt / 上下文工程 | 分层提示 + 引用护栏 + 上下文组装/压缩/注入防御 | 长上下文引用覆盖率 1.0 |
 | 微调 | LoRA SFT 数据管线 + 真跑 + 前后对比（v1 未超规则如实记录） | v2 准确率 0.9429（规则 0.600、基座 0.200），难子集 0.30→0.90 |
 | 后端与数据 | FastAPI + PostgreSQL 16/pgvector + 连接池 + pg_dump 备份 + 迁移脚本；Crawl4AI 公开页抽取层 | 迁移 122 表 / 3,219 行逐表全一致；核心读 P95 ≤ 78ms |
-| 自动化测试 / CI | pytest 分片进 CI + 覆盖率门禁 + SQLite/PG 双跑防偶发失败 | 1,775 passed / 17 skipped / 0 failed；覆盖率 82.96%（门槛 70%） |
+| 自动化测试 / CI | pytest 分片进 CI + 覆盖率门禁 + SQLite/PG 双跑防偶发失败 | 1,803 passed / 17 skipped / 0 failed；覆盖率 82.72%（门槛 70%） |
 | 可观测性 | Langfuse 全链路 trace（轮次/工具/Critic span）+ 评测 scores + Dataset 同步 | 官方 SDK 载荷核查通过，本地 trace 离线兜底可补传 |
 | 全栈交付 | React 19 + TypeScript 双端（运营端/管理后台）+ Docker Compose 全栈 + 一键本地运行 | 首屏 0 请求；二次打开 KPI 可见约 1.8s |
 | FDE 交付件 | 需求翻译/场景识别/验收模板/培训手册/私有化部署清单 | 见仓库 docs/fde/ 交付工具包 |
@@ -89,8 +89,8 @@ CommercePilot is a multi-agent analysis product for a single merchant running th
 <!--
   数字溯源（不渲染）：
   - 能力矩阵：commercepilot/docs/capability-matrix.md
-  - 1,775 passed/17 skipped/0 failed：本地真实 PG 全量（2026-12-16）；CI 运行见 https://github.com/xiyangsuna/commercepilot/actions
-  - 覆盖率 82.96%：coverage-gate #16 https://github.com/xiyangsuna/commercepilot/actions/runs/49695041683
+  - 1,803 passed/17 skipped/0 failed：CI #101 https://github.com/xiyangsuna/commercepilot/actions/runs/50716048919（2026-12-21，Harness 对标重构轮）
+  - 覆盖率 82.72%：coverage-gate #32 https://github.com/xiyangsuna/commercepilot/actions/runs/50716016207
   - 受理 p95 0.50s / 事件可见 0.14s / 未批准写 0 / 协作 99/99 / 288 委派：backend/evidence/agent-first/acceptance-metrics.json
   - 引用覆盖率 100% / 无证据拦截 100% / steer 206ms：docs/codex-workbench-freefall.md（本轮主线验证，收官后以最终证据为准）
   - P95 ≤78ms / 选品首屏 145ms / 迁移 122 表 3,219 行 / 12 源验证：backend/evidence/enterprise-pg/acceptance-summary.md 与试用迁移报告
