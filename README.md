@@ -6,9 +6,9 @@
 
 ## 你好，我是 sang 👋
 
-**我做能落地的多 Agent 产品：把 RAG、工具调用、评测、Prompt 四件套逐项做成可点开验证的工程证据——旗舰项目 CommercePilot 是面向单商家真实运营的电商 Agent 产品，已做到 PostgreSQL 企业级架构、1,775 项测试全绿、数据不足时降级给带置信度的结论并明示缺口。**
+**我做能落地的多 Agent 产品：把 RAG、工具调用、评测、Prompt 四件套逐项做成可点开验证的工程证据——旗舰项目 CommercePilot 是面向单商家真实运营的电商 Agent 产品，已做到 PostgreSQL 企业级架构、1,803 项测试全绿、数据不足时降级给带置信度的结论并明示缺口。**
 
-*I build production-grade multi-agent products and ship each capability — RAG, tool calling, evaluation, prompt engineering — as verifiable evidence. My flagship, CommercePilot, is a real e-commerce agent product for single-merchant operations, running on PostgreSQL with 1,775 passing tests; it degrades to confidence-graded conclusions with named gaps when evidence runs short.*
+*I build production-grade multi-agent products and ship each capability — RAG, tool calling, evaluation, prompt engineering — as verifiable evidence. My flagship, CommercePilot, is a real e-commerce agent product for single-merchant operations, running on PostgreSQL with 1,803 passing tests; it degrades to confidence-graded conclusions with named gaps when evidence runs short.*
 
 🛠️ **在做**：CommercePilot（电商多 Agent 运营产品）· EarningRouter（全网比价）· Zhiji（个人 AI 沟通教练）
 💬 **联系方式**：[GitHub](https://github.com/xiyangsuna)（Issue / 私信均可）
